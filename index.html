@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIVIENDA LUXE | Inmobiliaria Boutique Argentina</title>
+
+    <meta
+      name="description"
+      content="Propiedades premium en Argentina. Asesoramiento estratégico para compradores e inversores nacionales e internacionales."
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy: #0e1a26;
+        --gold: #c8a45c;
+        --light: #f5f5f5;
+        --white: #fff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        color: var(--navy);
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      section {
+        padding: 110px 8%;
+      }
+
+      /* HEADER */
+
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        padding: 25px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        transition: 0.3s;
+        z-index: 1000;
+      }
+
+      header.scrolled {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        padding: 18px 8%;
+      }
+
+      .logo {
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      nav a:hover {
+        color: var(--gold);
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 1.6rem;
+        cursor: pointer;
+      }
+
+      /* HERO */
+
+      .hero {
+        height: 100vh;
+        margin-top: 90px;
+        background:
+          linear-gradient(rgba(14, 26, 38, 0.6), rgba(14, 26, 38, 0.8)),
+          url("https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600")
+            center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        margin-bottom: 25px;
+      }
+
+      .hero-buttons {
+        margin-top: 30px;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: var(--gold);
+        padding: 15px 35px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+      }
+
+      .btn-secondary {
+        border: 1px solid white;
+        padding: 15px 35px;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+      }
+
+      /* SEARCH */
+
+      .search {
+        background: white;
+        margin-top: -60px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        padding: 30px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+      }
+
+      .search select,
+      .search button {
+        padding: 12px;
+        border: 1px solid #ddd;
+      }
+
+      .search button {
+        background: var(--navy);
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* PROPIEDADES */
+
+      .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+      }
+
+      .property {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+
+      .property img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+
+      .property:hover img {
+        transform: scale(1.05);
+      }
+
+      .property-info {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 30px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: white;
+      }
+
+      .price {
+        color: var(--gold);
+      }
+
+      /* INVEST */
+
+      .invest {
+        background: var(--light);
+        text-align: center;
+      }
+
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .stats strong {
+        display: block;
+        font-size: 2rem;
+        color: var(--gold);
+      }
+
+      /* CTA */
+
+      .cta {
+        background: var(--navy);
+        color: white;
+        text-align: center;
+      }
+
+      .cta a {
+        display: inline-block;
+        margin-top: 25px;
+        background: var(--gold);
+        padding: 15px 40px;
+        color: black;
+        font-weight: 600;
+      }
+
+      footer {
+        background: #111;
+        color: #bbb;
+        text-align: center;
+        padding: 50px 8%;
+        font-size: 0.85rem;
+      }
+
+      .whatsapp {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: #25d366;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          position: absolute;
+          top: 80px;
+          left: 0;
+          width: 100%;
+          background: white;
+          display: none;
+          flex-direction: column;
+          padding: 20px 0;
+        }
+
+        nav.active {
+          display: flex;
+        }
+
+        nav ul {
+          flex-direction: column;
+          align-items: center;
+          gap: 20px;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header id="header">
+      <div class="logo">VIVIENDA LUXE</div>
+      <nav id="nav">
+        <ul>
+          <li><a href="#propiedades">Propiedades</a></li>
+          <li><a href="#inversores">Inversores</a></li>
+          <li><a href="#vender">Vender</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Bienes Raíces de Lujo en Argentina</h1>
+        <p>
+          Residencias exclusivas y activos premium en las zonas más prestigiosas
+          del país.
+        </p>
+        <div class="hero-buttons">
+          <a href="#propiedades" class="btn-primary">Explorar Propiedades</a>
+          <a href="#contacto" class="btn-secondary">Hablar con un Asesor</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="search">
+      <select id="tipo">
+        <option value="">Tipo</option>
+        <option value="Casa">Casa</option>
+        <option value="Departamento">Departamento</option>
+      </select>
+
+      <select id="zona">
+        <option value="">Zona</option>
+        <option value="Puerto Madero">Puerto Madero</option>
+        <option value="Nordelta">Nordelta</option>
+        <option value="Olivos">Olivos</option>
+      </select>
+
+      <button onclick="filtrarPropiedades()">Buscar</button>
+    </div>
+
+    <section id="propiedades">
+      <h2 style="text-align: center; margin-bottom: 60px">
+        Propiedades Destacadas
+      </h2>
+      <div class="featured-grid" id="contenedorPropiedades"></div>
+    </section>
+
+    <section class="invest" id="inversores">
+      <h2>Soluciones Estratégicas para Inversores</h2>
+      <p>
+        Asesoramiento fiscal, legal y estructuración de inversiones
+        inmobiliarias premium.
+      </p>
+      <div class="stats">
+        <div><strong>+20</strong>Años de experiencia</div>
+        <div><strong>+300</strong>Operaciones premium</div>
+        <div><strong>USD 250M</strong>En activos comercializados</div>
+      </div>
+    </section>
+
+    <section id="vender">
+      <h2 style="text-align: center; margin-bottom: 40px">
+        Venda su Propiedad con Máxima Exposición
+      </h2>
+      <p style="max-width: 700px; margin: auto; text-align: center">
+        Estrategias de marketing internacional, clientes calificados y absoluta
+        confidencialidad.
+      </p>
+    </section>
+
+    <section class="cta" id="contacto">
+      <h2>Contacto Directo con un Asesor Senior</h2>
+      <p>Respuesta garantizada en menos de 24 horas.</p>
+      <a href="https://wa.me/5491122334455" target="_blank">WhatsApp Directo</a>
+    </section>
+
+    <footer>© 2026 VIVIENDA LUXE — Inmobiliaria Boutique Argentina</footer>
+
+    <a href="https://wa.me/5491122334455" class="whatsapp" target="_blank"
+      >WhatsApp</a
+    >
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("nav").classList.toggle("active");
+      }
+
+      window.addEventListener("scroll", function () {
+        document
+          .getElementById("header")
+          .classList.toggle("scrolled", window.scrollY > 50);
+      });
+
+      const propiedades = [
+        {
+          tipo: "Casa",
+          zona: "Nordelta",
+          titulo: "Residencia Moderna • Nordelta",
+          precio: "USD 1.950.000",
+          imagen:
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800",
+        },
+        {
+          tipo: "Departamento",
+          zona: "Puerto Madero",
+          titulo: "Penthouse Vista Río • Puerto Madero",
+          precio: "USD 2.300.000",
+          imagen:
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800",
+        },
+        {
+          tipo: "Casa",
+          zona: "Olivos",
+          titulo: "Casa Clásica Renovada • Olivos",
+          precio: "USD 1.200.000",
+          imagen:
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800",
+        },
+        {
+          tipo: "Departamento",
+          zona: "Puerto Madero",
+          titulo: "Departamento Premium • Puerto Madero",
+          precio: "USD 980.000",
+          imagen:
+            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=800",
+        },
+        {
+          tipo: "Casa",
+          zona: "Nordelta",
+          titulo: "Casa Familiar • Nordelta",
+          precio: "USD 1.500.000",
+          imagen:
+            "https://imgar.zonapropcdn.com/avisos/1/00/58/29/61/50/360x266/2030899378.jpg?isFirstImage=true",
+        },
+        {
+          tipo: "Departamento",
+          zona: "Olivos",
+          titulo: "Departamento Moderno • Olivos",
+          precio: "USD 750.000",
+          imagen:
+            "https://cdn.roomix.ai/1/17136392/58244464/2029531983_interior_other.jpg",
+        },
+      ];
+
+      function mostrarPropiedades(lista) {
+        const contenedor = document.getElementById("contenedorPropiedades");
+        contenedor.innerHTML = "";
+        lista.forEach((p) => {
+          contenedor.innerHTML += `
+      <div class="property">
+        <img src="${p.imagen}">
+        <div class="property-info">
+          <h3>${p.titulo}</h3>
+          <div class="price">${p.precio}</div>
+        </div>
+      </div>
+    `;
+        });
+      }
+
+      function filtrarPropiedades() {
+        const tipo = document.getElementById("tipo").value;
+        const zona = document.getElementById("zona").value;
+
+        const filtradas = propiedades.filter(
+          (p) =>
+            (tipo === "" || p.tipo === tipo) &&
+            (zona === "" || p.zona === zona),
+        );
+
+        mostrarPropiedades(filtradas);
+      }
+
+      mostrarPropiedades(propiedades);
+    </script>
+  </body>
+</html>
